@@ -57,12 +57,14 @@ def index():
 
     board = session["board"]
     game_over = not has_valid_moves(board)
+    status = session.pop("status", None)
 
     return render_template(
         "index.html",
         board=board,
         score=session["score"],
         game_over=game_over,
+        status=status
     )
 
 
@@ -73,7 +75,11 @@ def make_move(direction):
     if not board:
         return redirect(url_for("index"))
 
-    apply_move(board, direction)
+    if not apply_move(board, direction):
+        session["status"] = "Siirto ei muuttanut lautaa - kokeile toista suuntaa"
+    else:
+        session.pop("status", None)
+
     return redirect(url_for("index"))
 
 

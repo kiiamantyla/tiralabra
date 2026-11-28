@@ -14,6 +14,10 @@
         <div class="game-over-banner">Game Over! Ei enää siirtoja jäljellä.</div>
     {% endif %}
 
+    {% if status and not game_over %}
+        <div class="status-banner">{{ status }}</div>
+    {% endif %}
+
     <div class="grid">
         {% for row in board %}
             {% for val in row %}
@@ -55,6 +59,36 @@
             <button type="submit" style="background: #776e65;">Aloita alusta</button>
         </form>
     </div>
+
+    <script>
+    document.addEventListener("keydown", function (event) {
+        if ({{ 'true' if game_over else 'false' }}) return;
+
+        const keyMap = {
+            ArrowUp: "up",
+            w: "up",
+            W: "up",
+            ArrowLeft: "left",
+            a: "left",
+            A: "left",
+            ArrowRight: "right",
+            d: "right",
+            D: "rigth",
+            ArrowDown: "down",
+            s: "down",
+            S: "down"
+        };
+
+        const dir = keyMap[event.key];
+        if (!dir) return;
+
+        const form = document.querySelector(`form[action="/move/${dir}"]`);
+        if (form) {
+            event.preventDefault();
+            form.submit();
+        }
+    });
+    </script>
 
 </body>
 </html>

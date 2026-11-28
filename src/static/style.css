@@ -53,6 +53,21 @@ h1 { font-size: 48px; margin-bottom: 5px; }
 .tile-512 { background: #edc850; color: white; font-size: 20px; }
 .tile-1024 { background: #edc53f; color: white; font-size: 18px; }
 .tile-2048 { background: #edc22e; color: white; font-size: 18px; }
+.tile-4096 { background: #7d3c98; color: white; font-size: 18px; }
+.tile-8192 { background: #8e44ad; color: white; font-size: 18px; }
+.tile-16384 { background: #9b59b6; color: white; font-size: 18px; }
+.tile-32768 { background: #6c3483; color: white; font-size: 18px; }
+.tile-65536 { background: #512e5f; color: white; font-size: 18px; }
+.tile-131072 { background: #3976d1; color: white; font-size: 16px; }
+.tile-262144 { background: #2e86de; color: white; font-size: 16px; }
+.tile-524288 { background: #1f5fbf; color: white; font-size: 16px; }
+.tile-1048576 { background: #174a9c; color: white; font-size: 16px; }
+.tile-2097152 { background: #12366f; color: white; font-size: 16px; }
+.tile-4194304 { background: #7f8c8d; color: white; font-size: 16px; }
+.tile-8388608 { background: #707b7c; color: white; font-size: 16px; }
+.tile-16777216 { background: #626d6e; color: white; font-size: 16px; }
+.tile-33554432 { background: #566162; color: white; font-size: 16px; }
+.tile-67108864 { background: #495354; color: white; font-size: 16px; }
 
 .controls, .ai-controls {
     margin-bottom: 15px;
@@ -82,7 +97,6 @@ button:hover { background: #7f6a56; }
     font-weight: bold;
     padding: 10px 18px;
     border-radius: 5px;
-    margin-bottom: 18px;
     width: fit-content;
     margin: 10px auto 18px;
 }
