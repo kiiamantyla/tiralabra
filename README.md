@@ -17,6 +17,8 @@ Tämä on Helsingin yliopiston Algoritmit ja tekoäly -kurssilla tehtävä 2048-
 
 [Viikko 4](./docs/viikkoraportit/viikkoraportti4.md)
 
+[Viikko 5](./docs/viikkoraportit/viikkoraportti5.md)
+
 
 # Asennus ja käynnitysohje
 Kun olen kloonannut repositorion omalle koneellesi, käynnistä poetry projektin juurihakemistossa komennolla

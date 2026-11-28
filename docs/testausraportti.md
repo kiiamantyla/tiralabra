@@ -17,10 +17,10 @@ poetry run invoke coverage
 Yksikkötesteissä on käytetty unittest-kirjastoa. Testit kattavat pelilogiikan (game.py) sekä tekoälyn heuristiikan ja logiikan (ai.py).
 
 **Testikattavuusraportti**
-![Testikattavuus](images/coverage3.png)
+![Testikattavuus](images/coverage4.png)
 
 Testikattavuus on mitattu coverage-työkalulla.
-Testit ajettu 21.11.2026
+Testit ajettu 28.11.2026
 
 ### game.py
 Laattojen yhdistämistä testataan varsinkin virheherkissä tilanteissa:
@@ -47,7 +47,7 @@ Käyttöliittymän testaus on toteutettu manuaalisesti valmiita testitapauksia h
 1. Pelin aloitus ja perussiirrot
 - Aloitus: Avaa sivu tyhjällä/uudella sessiolla. Sivulle pitäisi avautua 4x4-pelilauta, jossa on kaksi aloituslaattaa ja pisteet ovat 0.
 - Kelvollinen siirto: Paina siirtosuuntaa. Laattojen pitäisi siirtyä painettuun suuntaan ja yhdistyä, jos on mahdollista. Lisäksi uusi laatta pitäisi ilmestyä tyhjään ruutuun ja pisteiden kasvaa, jos laattoja yhdistyi.
-- Lukkiutunut suunta: Kokeile suuntaa, johon mikään laatoista ei voi liikkua eikä yhdistyä. Laudan ei pitäisi muuttua, eikä uutta laattaa ilmestyä tai pisteiden kasvaa.
+- Lukkiutunut suunta: Kokeile suuntaa, johon mikään laatoista ei voi liikkua eikä yhdistyä. Laudan ei pitäisi muuttua, eikä uutta laattaa ilmestyä tai pisteiden kasvaa. Näytön yläreunaan ilmestyy viesti 'Siirto ei muuttanut lautaa - kokeile toista suuntaa'.
 - AI-siirto: Paina 'Pyydä tekoälysiirto (AI)'-nappia eri kohdissa peliä (kun laudalla on eri määrä tyhjiä ruutuja). Tekoälyn pitäisi tehdä järkevä siirto ja vasteajan pitäisi tuntua sopivalta. Myös loppupelissä, kun lauta on täydempi niin järkevä siirto pitäisi syntyä edelleen suhteellisen sulavasti. Peli ei saa jäädä etenkään myöhemmässä vaiheessa (kun hakusvyys on isompi) jumiin tai aiheuttaa virheitä.
 
 2. Game over ja uudelleen käynnistys
