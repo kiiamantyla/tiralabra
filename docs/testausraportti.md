@@ -38,6 +38,7 @@ Laattojen yhdistämistä testataan varsinkin virheherkissä tilanteissa:
     - haku syvyydellä 0
     - max- ja chance-solmu testataan toimivalla ja täydellä laudalla
     - voittotesti valitulla voittoarvolla 64 ja testiheuristiikalla
+        - tekoäly tekee oikeat siirrot tilanteessa kun varma voitto on 2 siirron päässä ja silloin palautuu voittoarvo 100000
 
 ## Käyttöliittymätestaus
 Käyttöliittymän testaus on toteutettu manuaalisesti valmiita testitapauksia hyödyntäen. Manuaalitestauksessa keskitytään erityisesti käyttöliittymän toimivuuteen ja käytettävyyteen.
