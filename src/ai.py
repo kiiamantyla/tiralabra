@@ -36,10 +36,6 @@ def evaluate_board(board: list[list[int]]) -> float:
     for r in range(4):
         for c in range(4):
             score += board[r][c] * weight_matrix[r][c]
-
-    #Tyhjät ruudut ovat arvokkaita
-    empty_cells = count_empty_cells(board)
-    score += empty_cells * 100.0
     return score
 
 def get_dynamic_depth(board: list[list[int]], base_depth: int) -> int:
