@@ -1,5 +1,18 @@
 # Testausraportti
 
+## Testien ajaminen
+Jos haluat ajaa sovellukselle yksikkötestejä, sen voi tehdä komennolla
+
+```bash
+poetry run invoke test
+```
+
+Testikattavuusraportin voi muodostaa komennolla
+
+```bash
+poetry run invoke coverage
+```
+
 ## Yksikkötestit
 Yksikkötesteissä on käytetty unittest-kirjastoa. Testit kattavat pelilogiikan (game.py) sekä tekoälyn heuristiikan ja logiikan (ai.py).
 
@@ -8,6 +21,23 @@ Yksikkötesteissä on käytetty unittest-kirjastoa. Testit kattavat pelilogiikan
 
 Testikattavuus on mitattu coverage-työkalulla.
 Testit ajettu 21.11.2026
+
+### game.py
+Laattojen yhdistämistä testataan varsinkin virheherkissä tilanteissa:
+- tyhjä rivi
+- laattojen välissä tyhjä laatta
+- laatta yhdistyy vain kerran
+- täysi rivi yhdistyy oikein
+- koko laudan yhdistymiset
+
+### ai.py
+- **Heuristiikka ja tyhjät ruudut:** tyhjien ruutujen laskenta ja käärmeheuristiikka suosii nurkkaa
+- **Dynaaminen hakusyvyys:** perussyvyys 3 ja syvyys kasvaa kun lauta täyttyy
+- **Paras siirto:** palauttaa sallitun suunnan tai `None`
+- **Expectimax:**
+    - haku syvyydellä 0
+    - max- ja chance-solmu testataan toimivalla ja täydellä laudalla
+    - voittotesti valitulla voittoarvolla 64 ja testiheuristiikalla
 
 ## Käyttöliittymätestaus
 Käyttöliittymän testaus on toteutettu manuaalisesti valmiita testitapauksia hyödyntäen. Manuaalitestauksessa keskitytään erityisesti käyttöliittymän toimivuuteen ja käytettävyyteen.
