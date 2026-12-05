@@ -6,7 +6,7 @@ weight_matrix = [
     [65536, 32768, 16384, 8192],
     [512,   1024,  2048,  4096],
     [256,   128,   64,    32],
-    [1,     2,     4,     16]
+    [2,     4,     8,     16]
 ]
 
 def count_empty_cells(board: list[list[int]]) -> int:

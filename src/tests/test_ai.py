@@ -52,6 +52,23 @@ class TestAIHeuristic(_BaseBoardTestCase):
 
         self.assertGreater(score_good, score_bad)
 
+    def test_snake_weights_halve_along_path(self):
+        """Testaa painojen puolittumisen koko käärmereitillä."""
+        snake_path = [
+            (0, 0), (0, 1), (0, 2), (0, 3),
+            (1, 3), (1, 2), (1, 1), (1, 0),
+            (2, 0), (2, 1), (2, 2), (2, 3),
+            (3, 3), (3, 2), (3, 1), (3, 0),
+        ]
+        scores = []
+        for row, column in snake_path:
+            board = [[0] * 4 for _ in range(4)]
+            board[row][column] = 1
+            scores.append(evaluate_board(board))
+
+        for index in range(1, len(scores)):
+            self.assertEqual(scores[index - 1], scores[index] * 2)
+
 
 class TestExpectimaxAlgorithm(_BaseBoardTestCase):
     """Testiluokka expectimax-algoritmille, dynaamiselle syvyydelle ja siirtojen valinnalle."""
