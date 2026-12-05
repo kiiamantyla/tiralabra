@@ -52,8 +52,8 @@ class TestAIHeuristic(_BaseBoardTestCase):
 
         self.assertGreater(score_good, score_bad)
 
-    def test_snake_weights_halve_along_path(self):
-        """Testaa painojen puolittumisen koko käärmereitillä."""
+    def test_snake_weights(self):
+        """Testaa painojen toiminnan käärmeessä"""
         snake_path = [
             (0, 0), (0, 1), (0, 2), (0, 3),
             (1, 3), (1, 2), (1, 1), (1, 0),
