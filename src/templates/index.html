@@ -14,7 +14,7 @@
         <div class="game-over-banner">Game Over! Ei enää siirtoja jäljellä.</div>
     {% endif %}
 
-    {% if status and not game_over %}
+    {% if status %}
         <div class="status-banner">{{ status }}</div>
     {% endif %}
 
@@ -30,39 +30,102 @@
 
     <!-- Manuaaliset siirrot -->
     <div class="controls">
-        <form action="/move/up" method="POST" style="display:inline;">
+        <form action="/move/up" method="POST" class="move-form">
             <button type="submit" {% if game_over %}disabled{% endif %}>Ylös</button>
         </form><br>
-        <form action="/move/left" method="POST" style="display:inline;">
+        <form action="/move/left" method="POST" class="move-form">
             <button type="submit" {% if game_over %}disabled{% endif %}>Vasen</button>
         </form>
-        <form action="/move/down" method="POST" style="display:inline;">
+        <form action="/move/down" method="POST" class="move-form">
             <button type="submit" {% if game_over %}disabled{% endif %}>Alas</button>
         </form>
-        <form action="/move/right" method="POST" style="display:inline;">
+        <form action="/move/right" method="POST" class="move-form">
             <button type="submit" {% if game_over %}disabled{% endif %}>Oikea</button>
         </form>
     </div>
 
-    <!-- Tekoälyn ohjaus -->
+    <!-- Tekoälyn ohjaus (ON/OFF-nappi) -->
     <div class="ai-controls">
-        <form action="/ai-move" method="POST">
-            <button type="submit" class="ai-btn" {% if game_over %}disabled{% endif %}>
-                Pyydä tekoälysiirto (AI)
-            </button>
-        </form>
+        <button type="button" id="ai-toggle-btn" class="ai-btn" {% if game_over %}disabled{% endif %}>
+            AI:PÄÄLLE
+        </button>
     </div>
 
     <!-- Uusi peli -->
     <div>
         <form action="/restart" method="POST">
-            <button type="submit" style="background: #776e65;">Aloita alusta</button>
+            <button type="submit" class="restart-btn">Aloita alusta</button>
         </form>
     </div>
 
     <script>
+    const gameOver = {{ 'true' if game_over else 'false' }};
+    const aiBtn = document.getElementById("ai-toggle-btn");
+    const AI_KEY = "ai_on";
+    let aiTimer = null;
+    let aiMoveInProgress = false;
+
+    if (gameOver) {
+        sessionStorage.removeItem(AI_KEY);
+    }
+
+    function setButtonState(active) {
+        if (!aiBtn) return;
+        aiBtn.textContent = active ? "AI:POIS" : "AI:PÄÄLLE";
+        aiBtn.classList.toggle("ai-active", active);
+    }
+
+    async function doAiMove() {
+        if (aiMoveInProgress) return;
+        aiMoveInProgress = true;
+
+        try {
+            const res = await fetch("/ai-move", { method: "POST" });
+            if (res.ok) {
+                window.location.reload();
+            }
+        } catch (e) {
+            sessionStorage.removeItem(AI_KEY);
+            clearInterval(aiTimer);
+            aiTimer = null;
+            setButtonState(false);
+        } finally {
+            aiMoveInProgress = false;
+        }
+    }
+
+    function startAi() {
+        clearInterval(aiTimer);
+        setButtonState(true);
+        aiTimer = setInterval(doAiMove, 600);
+    }
+
+    function stopAi() {
+        clearInterval(aiTimer);
+        aiTimer = null;
+        sessionStorage.removeItem(AI_KEY);
+        setButtonState(false);
+    }
+
+    if (aiBtn && !gameOver) {
+        const isActive = sessionStorage.getItem(AI_KEY) === "1";
+        setButtonState(isActive);
+        if (isActive) {
+            aiTimer = setInterval(doAiMove, 600);
+        }
+
+        aiBtn.addEventListener("click", function () {
+            if (sessionStorage.getItem(AI_KEY) === "1") {
+                stopAi();
+            } else {
+                sessionStorage.setItem(AI_KEY, "1");
+                startAi();
+            }
+        });
+    }
+
     document.addEventListener("keydown", function (event) {
-        if ({{ 'true' if game_over else 'false' }}) return;
+        if (gameOver) return;
 
         const keyMap = {
             ArrowUp: "up",
@@ -73,7 +136,7 @@
             A: "left",
             ArrowRight: "right",
             d: "right",
-            D: "rigth",
+            D: "right",
             ArrowDown: "down",
             s: "down",
             S: "down"

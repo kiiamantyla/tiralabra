@@ -73,6 +73,10 @@ h1 { font-size: 48px; margin-bottom: 5px; }
     margin-bottom: 15px;
 }
 
+.move-form {
+    display: inline;
+}
+
 button {
     background: #8f7a66;
     color: white;
@@ -89,6 +93,11 @@ button:hover { background: #7f6a56; }
 .ai-btn { background: #5bc0de; }
 
 .ai-btn:hover { background: #31b0d5; }
+
+.restart-btn,
+.restart-btn:hover {
+    background: #776e65;
+}
 
 .game-over-banner {
     background-color: #d9534f;
